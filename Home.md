@@ -1,6 +1,6 @@
 # Menu interativo
 
-##Introdução
+## Introdução
 
 - Cada item do menu é representado pela estrutura `_NODE`;
 - Ao adicionar um item, deve-se alterar também a variável `QTD_ITENS`, adicionando +1 para cada item adicionado;
