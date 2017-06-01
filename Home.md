@@ -76,3 +76,104 @@ Para adicionar alguma funcionalidade extra em um item, estas são inseridas na f
     }
 
 Nesse exemplo o item na posição `0` do vetor (e por consequência, o primeiro da lista) irá disparar o fluxo dentro do `case 0:`, onde `0` se refere ao índice do item.
+
+## Exemplo completo
+
+//Itens da lista
+    _NODE nodes[QTD_ITENS];
+
+    //Inicializa a lista
+    init_nodes(nodes);
+
+    int current_node = 0, //Item da lista no qual o cursor se encontra atualmente
+        update_screen = TRUE; //Controla quando a lista deve ser atualizada. Inicia TRUE para que a lista seja desenhada na inicialização do programa
+
+    char key; //Tecla pressionada no teclado
+
+    do{
+
+        if(update_screen == TRUE){
+
+            //system("cls");
+
+            mgotoxy(0, 0);
+
+            printf("Navegue com as setas para cima e para baixo\nPressione ENTER em um item pra editá-lo\nPressione a tecla ESC para sair\n");
+
+            //Imprime a lista
+            int i;
+            for(i = 0; i < QTD_ITENS; i++){
+                printf("\n %s %s", nodes[i].label, nodes[i].value);
+            }
+
+            //Move o cursor para o item especificado por "current_node"
+            update_caret(nodes[current_node]);
+            //Indica para não atualizar a lista
+            update_screen = FALSE;
+
+        }
+
+        //Lê a tecla pressionada no teclado
+        key = getch();
+
+        //Sobe um item na lista
+        if(key == KEY_UP){
+
+            //Sobe um item na lista. Caso já esteja no primeiro item, indica o último item como próximo.
+            //Altera o valor do item, que será carregado ao final dessa iteração
+            if(current_node <= 0){
+                current_node = QTD_ITENS - 1;
+            }
+            else{
+                current_node--;
+            }
+
+        }
+        //Desce um item na lista
+        else if(key == KEY_DOWN){
+
+            //Desce um item na lista. Caso já esteja no último item, indica o primeiro item como próximo.
+            //Altera o valor do item, que será carregado ao final dessa iteração
+            if(current_node >= QTD_ITENS - 1){
+                current_node = 0;
+            }
+            else{
+                current_node++;
+            }
+
+        }
+        //Seleciona um item na lista
+        else if(key == KEY_ENTER){
+
+            //Posiciona o cursor na posição de edição
+            mgotoxy(0, QTD_ITENS + 5);
+            printf("Digite um valor para o item: "); //Essa linha é apagada no final da edição
+
+            //update_caret(coords, current_node);
+
+            scanf("%14[^\n]", nodes[current_node].value);
+
+            //Executa alguma operação adicional para o item
+            handle_ops(nodes[current_node], current_node);
+
+            //Limpa o buffer de entrada
+            setbuf(stdin, NULL);
+            fflush(stdin);
+
+            //Limpa a linha de edição ( printf("Digite um valor para o item: "); )
+            clear_line(QTD_ITENS + 5);
+
+            update_screen = TRUE;
+            update_caret(nodes[current_node]);
+
+        }
+
+        //Atualiza o cursor para a posição do item atual (ao pressionar a tecla cima/baixo, o cursor é atualizado aqui)
+        update_caret(nodes[current_node]);
+
+    }while(key != KEY_ESC);
+
+    //Ao pressionar ESC o programa é finalizado
+    mgotoxy(0, QTD_ITENS + 5);
+
+    system("pause");
