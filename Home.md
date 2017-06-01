@@ -5,6 +5,7 @@
 - Cada item do menu é representado pela estrutura `_NODE`;
 - Ao adicionar um item, deve-se alterar também a variável `QTD_ITENS`, adicionando +1 para cada item adicionado;
 - A variável `LIST_START` define a linha inicial da lista, ou seja, a linha onde o primeiro item da lista será exibido.
+- A função `void clear_line(int line)` imprime uma sequência de espaços em branco em cima da linha indicada por `line`.
 
 ## Como criar uma lista de itens
 
